@@ -1,10 +1,20 @@
 import { notFound } from "next/navigation";
-import { readdir } from "node:fs/promises";
 import type { Metadata } from "next";
 import { clinic, pages, url, phone } from "@/data/clinic";
+import imageFiles from "@/data/clinic-image-files.generated.json";
 import { images } from "@/data/images";
 import Website from "@/components/Website";
 import { origin, route, type Props } from "../site";
+
+const files = new Set<string>(imageFiles);
+const available = Object.keys(images)
+  .filter((id) => files.has(images[id].src.slice(8)))
+  .concat(
+    [...files]
+      .filter((file) => /^clinic-gallery-(0[7-9]|[1-9]\d+)\.webp$/.test(file))
+      .map((file) => file.slice(0, -5)),
+  );
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang, page, valid } = await route(props);
   if (!valid) return { title: "404" };
@@ -62,14 +72,6 @@ export default async function Index(props: Props) {
       addressCountry: "IN",
     },
   };
-  const files = new Set(await readdir("public/images"));
-  const available = Object.keys(images).filter((id) =>
-    files.has(images[id].src.slice(8)),
-  );
-  for (const file of files) {
-    if (/^clinic-gallery-(0[7-9]|[1-9]\d+)\.webp$/.test(file))
-      available.push(file.slice(0, -5));
-  }
   return (
     <>
       <script
