@@ -2587,39 +2587,6 @@ footer a:hover {
   }
 }
 
-/* The laser highlight follows the 3:2 illustration inside the square dial. */
-.plate-hero-eye-examination.illustration img {
-  mask-image: linear-gradient(transparent 17.3%, black 22%);
-}
-.plate-hero-eye-examination.illustration::after {
-  content: "";
-  position: absolute;
-  left: 63.1%;
-  top: 49.8%;
-  width: 16%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: radial-gradient(
-    white 2%,
-    #a1ffffba 13%,
-    #00eaff5c 28%,
-    transparent 68%
-  );
-  opacity: 0;
-  animation: laser-light 2s 0.65s ease-in-out 2;
-}
-@keyframes laser-light {
-  0%,
-  100% {
-    opacity: 0;
-    scale: 0.45;
-  }
-  45% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
 .quick-contact {
   --offset: calc(clamp(22px, 2vw, 36px) + env(safe-area-inset-bottom));
   --size: 62px;

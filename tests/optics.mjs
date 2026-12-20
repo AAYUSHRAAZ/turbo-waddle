@@ -23,13 +23,17 @@ try {
   const ring = page.locator(".graduations");
   const angle = () => ring.evaluate((e) => getComputedStyle(e).transform);
   const name = () => page.locator(".plate-title").innerText();
+  const eye = page.locator(
+    ".cover-art .selected .plate-hero-eye-examination img",
+  );
+  await eye.evaluate((image) => image.decode());
   const firstAngle = await angle();
   const box = await art.boundingBox();
   await page.mouse.move(box.x + box.width * 0.84, box.y + box.height / 2);
   await page.waitForTimeout(950);
   assert.notEqual(firstAngle, await angle());
   const initial = await name();
-  assert.match(initial, /Eye examination|Surgery illustration/);
+  assert.match(initial, /Eye examination|Eye illustration/);
   await page.mouse.move(0, 0);
   await page.setViewportSize({ width: 390, height: 844 });
   await art.scrollIntoViewIfNeeded();
@@ -60,6 +64,9 @@ try {
       e.getAnimations({ subtree: true }).map((x) => x.animationName),
     );
   assert.deepEqual(animations, []);
+  await page.goto(new URL("/hi", page.url()).href, { waitUntil: "load" });
+  await eye.evaluate((image) => image.decode());
+  assert.match(await name(), /आँखों की जाँच|आँख का चित्र/);
   assert.deepEqual(errors, []);
   console.log(
     "Pointer rotation, touchscreen carousel, reduced motion and rendering passed.",

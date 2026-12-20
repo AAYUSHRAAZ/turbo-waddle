@@ -14,7 +14,7 @@ const artwork: Record<string, string> = {
   "clinic-interior": "clinic",
   "optical-store": "clinic",
   "clinic-reception": "clinic",
-  "hero-eye-examination": "laser-eye",
+  "hero-eye-examination": "azure",
   "vision-testing": "eye",
   river: "river",
 };
@@ -139,7 +139,7 @@ export function Plate({
   const alt = supplied
     ? (photo.alt ?? name)[lang]
     : id === "hero-eye-examination"
-      ? t("Illustration of laser eye surgery", "आँख की लेज़र सर्जरी का चित्र")
+      ? t("Illustration of a blue eye", "नीली आँख का चित्र")
       : t("Illustration", "चित्र") + " — " + name[lang];
   return (
     <span
