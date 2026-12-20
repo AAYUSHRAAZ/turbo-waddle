@@ -110,7 +110,7 @@ export function Optics() {
           <span key={slide} className="enter">
             <small>0{slide + 1}</small>
             {slide === 0 && !available.includes(cover[0].id)
-              ? t("Surgery illustration", "नेत्र सर्जरी का चित्र")
+              ? t("Eye illustration", "आँख का चित्र")
               : cover[slide].name[lang]}
           </span>
         </span>
