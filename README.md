@@ -17,7 +17,7 @@ Set `SITE_URL` to the final HTTPS origin before building for a public domain. Wi
 
 ## Replace the illustrations
 
-Place authorised photographs in `public/images/`. Use the following filenames. Keep the artwork in `public/art/` for missing photos. Restart the server or redeploy after adding files so Next.js can serve the new assets. No code changes are needed for a standard replacement.
+Place authorised photographs in `public/images/`. Use the following filenames. Keep the artwork in `public/art/` for missing photos. After adding files, restart local development with `npm run dev` or rebuild and redeploy so the photo manifest includes them. No code changes are needed for a standard replacement.
 
 | Placement | Files | Recommended shape |
 | --- | --- | --- |

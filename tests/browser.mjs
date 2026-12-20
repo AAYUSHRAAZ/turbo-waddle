@@ -34,7 +34,12 @@ const routes = [
 const links = new Set();
 const issues = [];
 const visit = async (path) => {
-  await page.goto(path, { waitUntil: "load", timeout: 45000 });
+  const response = await page.goto(path, { waitUntil: "load", timeout: 45000 });
+  assert.equal(
+    response?.status(),
+    200,
+    `${path} returned an unexpected status`,
+  );
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(
     () => localStorage.language === document.documentElement.lang,
